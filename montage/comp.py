@@ -41,13 +41,14 @@ def grade(b8,al):
     a=al[...,None]
     lum=(im*np.array([.114,.587,.299],np.float32)).sum(2,keepdims=True)
     # sweat : vert sauge -> anthracite bleuté, matière conservée
-    cloth=np.power(lum,1.5)*np.array([.86,.70,.66],np.float32)*.80
+    cloth=np.power(lum,1.5)*np.array([.76,.66,.69],np.float32)*.80
     cloth=cloth*.88+im*np.array([.42,.36,.34],np.float32)*.12
     im=im*(1-g)+cloth*g
     # peau : chaleur et contraste ; fond : plus sombre, bleu dense
     fg=im*np.array([.965,1.0,1.03],np.float32);fg=curve(fg,.45);fl=(fg*np.array([.114,.587,.299],np.float32)).sum(2,keepdims=True);fg=fl+(fg-fl)*.88
     l=(im*np.array([.114,.587,.299],np.float32)).sum(2,keepdims=True)
     bg=l+(im-l)*1.12;bg=np.power(np.clip(bg,0,1),1.22)*np.array([1.02,.86,.88],np.float32)
+    hh=cv2.cvtColor(np.clip(bg,0,1).astype(np.float32),cv2.COLOR_BGR2HSV);Hh=hh[...,0];wh=ss(Hh,192,212)*(1-ss(Hh,285,300));hh[...,0]=Hh*(1-wh)+(268+(Hh-240)*.08)*wh;bg=cv2.cvtColor(hh,cv2.COLOR_HSV2BGR)
     im=fg*a+bg*(1-a)
     return np.clip(im,0,1),g[...,0]
 def over(im,ov,m=1.):
@@ -63,7 +64,9 @@ def frame(f):
     n=f'work/ov/{f:04d}'
     if os.path.exists(n+'_f0.jpg'):
         k=[cv2.imread(f'{n}_f{i}.jpg').astype(np.float32)/255 for i in range(8) if os.path.exists(f'{n}_f{i}.jpg')]
-        im=np.mean(k,0);im=bloom(im,.55,.55);return grain(im,f,.016)
+        im=np.mean(k,0)
+        if im[3:60,3:60].min()>.97:return im # scènes du logo : blanc et couleurs intacts
+        im=bloom(im,.55,.55);return grain(im,f,.016)
     i=srcf(f);s=i/30;b=rd(i);al=np.fromfile(f'work/matte/{i:04d}.raw',np.uint8).reshape(960,540)
     al=cv2.resize(al,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)/255
     im,g=grade(b,al)
