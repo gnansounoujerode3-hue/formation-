@@ -1,6 +1,6 @@
 // Deterministic composition: window.prep(f) loads assets, window.draw(f) paints time f (edit frames @30fps, may be fractional)
 const $=s=>document.querySelector(s),W=1080,H=1920
-const BLUE='#5878ff',RED='#ff3158'
+const BLUE='#5878ff',RED='#ff3158',SCR='#7391ff'      // SCR: brighter blue for the thin script strokes
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,t)=>a+(b-a)*t
 const P=(f,a,b)=>cl((f-a)/(b-a))
 const oC=t=>1-Math.pow(1-t,3),oQ=t=>1-Math.pow(1-t,5),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
@@ -57,28 +57,28 @@ function setIcon(d,f,a,b,prog=26){const t=(f-a)/30;if(f<a||f>=b){d.style.display
 const CAPS=[]
 function stack(a,b,x,y,lines,o={}){CAPS.push({a,b,x,y,lines,...o})}
 function singles(end,y,L,o={}){L.forEach(([w,t],i)=>CAPS.push({a:t,b:i+1<L.length?L[i+1][1]:end,x:540,y,center:1,one:1,lines:[['m glint',o.size||104,0,0,[[w,t]]]],...o}))}
-stack(e(1.37),e(1.95),540,1085,[['m',104,0,0,[['Tu ',e(1.37)],['penses',e(1.5)]]],['s',176,BLUE,-34,[['vraiment',e(1.72)]],40]],{center:1})
-stack(e(1.95),90,132,1040,[['sm',62,0,0,[["qu'il ",e(1.95)],['faut ',e(2.15)],['dépenser',e(2.32)]]],['m b',138,0,-22,[['des ',e(2.68)],['milliers',e(2.86)]]],['s',178,RED,-44,[['de ',e(3.32)],['francs ',e(3.46)],['CFA',e(3.78),'m b',.56]],24]])
-stack(e(4.63),152,132,1075,[['sm',66,0,0,[['pour ',e(4.63)],['créer',e(4.78)]]],['m b',124,0,-20,[['des ',e(5.04)],['vidéos ',e(5.18)],['IA',e(5.56)]]],['s',158,BLUE,-34,[['professionnelles',e(5.92)],[' ?',e(6.5)]],0]])
+stack(e(1.37),e(1.95),540,1085,[['m',104,0,0,[['Tu ',e(1.37)],['penses',e(1.5)]]],['s',176,SCR,-22,[['vraiment',e(1.72)]],40]],{center:1})
+stack(e(1.95),90,132,1040,[['sm',62,0,0,[["qu'il ",e(1.95)],['faut ',e(2.15)],['dépenser',e(2.32)]]],['m b',138,0,4,[['des ',e(2.68)],['milliers',e(2.86)]]],['s',178,RED,-32,[['de ',e(3.32)],['francs ',e(3.46)],['CFA',e(3.78),'m b',.56]],24]])
+stack(e(4.63),152,132,1075,[['sm',66,0,0,[['pour ',e(4.63)],['créer',e(4.78)]]],['m b',124,0,6,[['des ',e(5.04)],['vidéos ',e(5.18)],['IA',e(5.56)]]],['s',158,SCR,-22,[['professionnelles',e(5.92)],[' ?',e(6.5)]],0]])
 singles(267,1632,[['Entre',e(7.08)],['les',e(7.28)],['abonnements',e(7.44)],['aux outils IA',e(7.9)],['les logiciels',e(9.14)],['et les',e(9.85)],['crédits',e(10.24)]],{size:92})
-stack(267.5,340,540,1180,[['sm',68,0,0,[['ton ',e(11.10)],['budget ',e(11.18)],['peut',e(11.5)]]],['m b',134,0,-20,[['rapidement',e(11.76)]]],['s',250,RED,-66,[['exploser',e(12.26)]],10]],{center:1,shat:1})
+stack(267.5,340,540,1180,[['sm',68,0,0,[['ton ',e(11.10)],['budget ',e(11.18)],['peut',e(11.5)]]],['m b',134,0,6,[['rapidement',e(11.76)]]],['s',250,RED,-66,[['exploser',e(12.26)]],10]],{center:1,shat:1})
 singles(e(14.6),1110,[['Pourtant,',e(13.56)],['je vais',e(14.04)],['te montrer',e(14.24)]])
-stack(e(14.6),434,132,1085,[['sm',64,0,0,[['comment ',e(14.6)],['obtenir',e(14.95)]]],['m b',132,0,-22,[['ce ',e(15.52)],['genre',e(15.68)]]],['s',184,BLUE,-44,[['de ',e(15.86)],['résultat',e(16.02)]],20]])
+stack(e(14.6),434,132,1085,[['sm',64,0,0,[['comment ',e(14.6)],['obtenir',e(14.95)]]],['m b',132,0,4,[['ce ',e(15.52)],['genre',e(15.68)]]],['s',184,SCR,-32,[['de ',e(15.86)],['résultat',e(16.02)]],20]])
 singles(e(18.54),1110,[['avec',e(16.89)],['des',e(17.06)],['outils',e(17.26)],['que tu',e(17.62)],['peux',e(17.9)],['utiliser',e(18.04)]])
 stack(e(18.54),507,540,1060,[['s',210,'#5f80ff',0,[['gratuitement',e(18.54)]]]],{center:1,glow:1})
-stack(511,582,96,1270,[['sm',64,0,0,[['Tu ',e(19.74)],['pourras ',e(19.82)],['créer',e(20.06)]]],['m b',116,0,-18,[['des ',e(20.3)],['personnages',e(20.44)]]],['s',176,BLUE,-40,[['ultra ',e(20.94)],['réalistes',e(21.28)]],20]],{lit:1})
-stack(582.5,626,96,1330,[['m b',128,0,0,[['des ',e(22.02)],['publicités',e(22.1)]]],['s',162,BLUE,-36,[['professionnelles',e(22.54)]],6]],{lit:1})
-stack(626.5,665,96,1330,[['sm',64,0,0,[['et ',e(23.5)],['des',e(23.62)]]],['m b',122,0,-18,[['présentations',e(23.76)]]],['s',176,BLUE,-40,[['de ',e(24.36)],['produits',e(24.48)]],20]],{lit:1})
-stack(666,706,132,1085,[['sm',66,0,0,[['qui',e(24.86)]]],['m b',132,0,-22,[['captivent',e(25.06)]]],['s',186,BLUE,-44,[["l'attention",e(25.58)]],16]])
-stack(749.5,790,132,1080,[['sm',68,0,0,[['tu ',749.5],['apprends',e(28.04)]]],['m b',128,0,-22,[['une ',e(28.34)],['méthode',e(28.42)]]],['s',196,BLUE,-46,[['complète',e(28.74)]],30]])
-stack(790.5,e(30.42),540,1080,[['m',92,0,0,[['Tu ',e(29.65)],['payes',e(29.72)]]],['s',190,BLUE,-34,[['ta ',e(29.9)],['formation',e(30.0)]],10]],{center:1})
+stack(511,582,96,1270,[['sm',64,0,0,[['Tu ',e(19.74)],['pourras ',e(19.82)],['créer',e(20.06)]]],['m b',116,0,8,[['des ',e(20.3)],['personnages',e(20.44)]]],['s',176,SCR,-28,[['ultra ',e(20.94)],['réalistes',e(21.28)]],20]],{lit:1})
+stack(582.5,626,96,1330,[['m b',128,0,0,[['des ',e(22.02)],['publicités',e(22.1)]]],['s',162,SCR,-24,[['professionnelles',e(22.54)]],6]],{lit:1})
+stack(626.5,665,96,1330,[['sm',64,0,0,[['et ',e(23.5)],['des',e(23.62)]]],['m b',122,0,8,[['présentations',e(23.76)]]],['s',176,SCR,-28,[['de ',e(24.36)],['produits',e(24.48)]],20]],{lit:1})
+stack(666,706,132,1085,[['sm',66,0,0,[['qui',e(24.86)]]],['m b',132,0,4,[['captivent',e(25.06)]]],['s',186,SCR,-32,[["l'attention",e(25.58)]],16]])
+stack(749.5,790,132,1080,[['sm',68,0,0,[['tu ',749.5],['apprends',e(28.04)]]],['m b',128,0,4,[['une ',e(28.34)],['méthode',e(28.42)]]],['s',196,SCR,-34,[['complète',e(28.74)]],30]])
+stack(790.5,e(30.42),540,1080,[['m',92,0,0,[['Tu ',e(29.65)],['payes',e(29.72)]]],['s',190,SCR,-22,[['ta ',e(29.9)],['formation',e(30.0)]],10]],{center:1})
 singles(833,1110,[["et tu n'as",e(30.42)],['plus besoin',e(30.78)]])
 singles(879,1632,[["d'abonnements",834],['payants',e(31.58)],['supplémentaires',e(31.9)]],{size:92})
-stack(879.5,911,540,810,[['sm',72,0,0,[['pour ',e(32.56)],['reproduire',e(32.7)]]],['m b',138,0,-22,[['ces ',e(33.22)],['créations',e(33.32)]]]],{center:1,lit:1})
+stack(879.5,911,540,810,[['sm',72,0,0,[['pour ',e(32.56)],['reproduire',e(32.7)]]],['m b',138,0,4,[['ces ',e(33.22)],['créations',e(33.32)]]]],{center:1,lit:1})
 singles(920,900,[['Alors,',e(33.65)]],{size:120,lit:1})
 stack(e(34.02),946,540,1075,[['s',216,RED,0,[['arrête',e(34.02)]]],['m b',116,0,-52,[['de ',e(34.34)],['croire',e(34.46)]]]],{center:1})
 singles(1041,1110,[['que créer',e(34.86)],['des vidéos',e(35.18)],['professionnelles',e(35.6)],['est',e(36.38)],['réservé',e(36.5)],['à ceux',e(36.98)],['qui ont',e(37.24)],['les moyens',e(37.46)]])
-stack(1042,1106,540,1130,[['s',150,'#fff',0,[['Rejoins',e(38.33)]],-90],['m b',146,BLUE,-20,[['Vidéo ',e(38.68)],['Pro ',e(38.95)],['AI',e(39.14)]]],['sm',68,0,-8,[['et ',e(39.38)],['passe ',e(39.66)],['à',e(39.82)]]],['s',190,'#fff',-44,[["l'action",e(39.94)]],30]],{center:1})
+stack(1042,1106,540,1112,[['s',150,'#fff',0,[['Rejoins',e(38.33)]],-90],['m b',146,BLUE,0,[['Vidéo ',e(38.68)],['Pro ',e(38.95)],['AI',e(39.14)]]],['sm',68,0,-8,[['et ',e(39.38)],['passe ',e(39.66)],['à',e(39.82)]]],['s',190,'#fff',-32,[["l'action",e(39.94)]],30]],{center:1})
 let ICN=[]
 function buildCaps(){for(const c of CAPS){const d=document.createElement('div');d.className='stk sh';d.style.left=c.x+'px';d.style.top=c.y+'px';if(c.center)d.style.textAlign='center'
   c.ws=[];for(const[k,sz,col,mt,ws,ind]of c.lines){const l=document.createElement('span');l.className='ln';l.style.cssText=`font-size:${sz}px;line-height:${k[0]=='s'&&k.length==1?1.02:.98};margin-top:${mt}px;`+(ind?(c.center?`position:relative;left:${ind}px`:`margin-left:${ind}px`):'')
@@ -160,10 +160,10 @@ function drawWall(s,f){const p=(f-s.a)/(s.b-s.a);bgGrad(X,['#0b1d72','#040b33','
  const g=X.createRadialGradient(540,930,80,540,930,820);const d=.9*P(f,s.a+1,s.a+9);g.addColorStop(0,`rgba(1,4,24,${.82*d})`);g.addColorStop(.45,`rgba(1,4,24,${.5*d})`);g.addColorStop(1,`rgba(1,3,16,${.25*d})`);X.fillStyle=g;X.fillRect(0,0,W,H)}
 // ---- brand reveal & end card
 let BR={},EN={}
-function buildBrand(){const b=$('#brand');b.innerHTML=`<canvas width="1080" height="1920" style="position:absolute"></canvas><div class="tag bw" style="top:1010px"><span class="s" style="font-size:120px;color:#fff;position:absolute;left:150px;top:-112px">Avec</span><span class="wm" style="font-size:148px">Vidéo Pro <span class="ai">AI</span></span></div>`
+function buildBrand(){const b=$('#brand');b.innerHTML=`<canvas width="1080" height="1920" style="position:absolute"></canvas><div class="tag bw" style="top:1010px"><span class="s" style="font-size:120px;color:#fff;position:absolute;left:150px;top:-124px">Avec</span><span class="wm" style="font-size:148px">Vidéo Pro <span class="ai">AI</span></span></div>`
  BR.x=b.querySelector('canvas').getContext('2d');BR.ic=mkIcon(b,'play',540,740,190);BR.av=b.querySelector('.s');BR.wm=b.querySelector('.wm')
  BR.wm.innerHTML=`<span class="w">Vidéo </span><span class="w">Pro </span><span class="w ai">AI</span>`;BR.ws=[...BR.wm.children]
- const q=$('#end');q.innerHTML=`<canvas width="1080" height="1920" style="position:absolute"></canvas><div class="tag" style="top:792px"><span class="wm" style="font-size:148px">Vidéo Pro <span class="ai">AI</span></span></div><div class="tag tl" style="top:985px"><span class="sm" style="font-size:47px;color:#c9d5ff;font-weight:600">Des vidéos IA professionnelles,</span></div><div class="tag tl" style="top:1036px"><span class="s" style="font-size:98px;color:#7f9bff">sans abonnement payant</span></div><div class="btn" style="left:160px;top:1240px;width:760px;height:150px;font-size:51px">Rejoins la formation<i style="position:absolute;top:-40px;bottom:-40px;width:110px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-22deg)"></i></div><div class="cur" style="position:absolute;left:0;top:0;width:110px;height:110px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))">${SVG['mouse-pointer-2'].replace('class="g"','width="110" height="110" fill="#fff"').replace('fill="none"','').replace('currentColor','#0a1030')}</div>`
+ const q=$('#end');q.innerHTML=`<canvas width="1080" height="1920" style="position:absolute"></canvas><div class="tag" style="top:792px"><span class="wm" style="font-size:148px">Vidéo Pro <span class="ai">AI</span></span></div><div class="tag tl" style="top:985px"><span class="sm" style="font-size:47px;color:#c9d5ff;font-weight:600">Des vidéos IA professionnelles,</span></div><div class="tag tl" style="top:1036px"><span class="s" style="font-size:98px;color:#adc0ff">sans abonnement payant</span></div><div class="btn" style="left:160px;top:1240px;width:760px;height:150px;font-size:51px">Rejoins la formation<i style="position:absolute;top:-40px;bottom:-40px;width:110px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-22deg)"></i></div><div class="cur" style="position:absolute;left:0;top:0;width:110px;height:110px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))">${SVG['mouse-pointer-2'].replace('class="g"','width="110" height="110" fill="#fff"').replace('fill="none"','').replace('currentColor','#0a1030')}</div>`
  EN={x:q.querySelector('canvas').getContext('2d'),wm:q.querySelector('.wm'),tl:[...q.querySelectorAll('.tl')],bt:q.querySelector('.btn'),gl:q.querySelector('.btn i'),cu:q.querySelector('.cur')};EN.ic=mkIcon(q,'play',540,610,132)}
 function space(x,f,a,cy,k=1){bgGrad(x,['#1230b8','#071657','#020720','#010209'],540,cy,1250);soft(x,540,cy,18,.26*k,f,a)}
 const LO=document.createElement('canvas');LO.width=135;LO.height=240;const L2=LO.getContext('2d')
@@ -174,7 +174,7 @@ function drawBrand(f,s){const x=BR.x,a=s.a;space(x,f,a,740,oC(P(f,a,a+14)));ring
  ;[e(26.84),e(27.24),e(27.44)].forEach((t,i)=>{const q=oQ(cl((f-t+1)/9));BR.ws[i].style.opacity=q;BR.ws[i].style.transform=`translateY(${(1-q)*70}px) scale(${1+.35*(1-q)})`;BR.ws[i].style.filter=q<1?`blur(${(1-q)*14}px)`:'none'});BR.wm.style.display='inline-block';BR.wm.style.transform=`scale(${lp(.96,1.03,P(f,a,s.b))})`}
 function drawEnd(f,s){const x=EN.x,a=s.a,t=f-a;space(x,f,a,640,.9);rings(x,f,a+1,610);setIcon(EN.ic,f,a-1,s.b+99,24);const r=(el,d,y=46)=>{const q=oQ(cl((t-d)/13));el.style.opacity=q;el.style.transform=`translateY(${(1-q)*y}px)`;el.style.filter=q<1?`blur(${(1-q)*10}px)`:'none'}
  r(EN.wm.parentNode,3);r(EN.tl[0],10);r(EN.tl[1],15);const q=spr((t-20)/30,7,10),ck=52,pr=t>ck-3&&t<ck+7?Math.sin(Math.PI*(t-ck+3)/10):0;EN.bt.style.opacity=cl((t-20)/5);EN.bt.style.transform=`scale(${(t<20?0:.75+.25*q)*(1-.07*pr)+.012*Math.sin(t/7)})`;EN.bt.style.filter=`brightness(${1+.35*Math.max(0,1-Math.abs(t-ck-3)/9)})`
- EN.gl.style.left=lp(-200,900,((t-28)%40)/26)+'px';const m=io(P(t,30,ck-3));EN.cu.style.opacity=P(t,29,34);EN.cu.style.transform=`translate(${lp(1010,735,m)}px,${lp(1720,1318,m)}px) scale(${1-.16*pr})`
+ EN.gl.style.left=lp(-200,900,((t-28)%40)/26)+'px';const m=io(P(t,30,ck-3));EN.cu.style.opacity=P(t,29,34);EN.cu.style.transform=`translate(${lp(1030,822,m)}px,${lp(1720,1332,m)}px) scale(${1-.16*pr})`
  if(t>ck&&t<ck+18){const k=(t-ck)/18;x.strokeStyle=`rgba(160,190,255,${.8*(1-k)})`;x.lineWidth=5;x.beginPath();x.roundRect(160-90*oC(k),1240-90*oC(k),760+180*oC(k),150+180*oC(k),165);x.stroke()}}
 // ---- fx: floating dust + flashes
 const F=$('#fx').getContext('2d'),DU=(()=>{const r=rng(3);return[...Array(64)].map(()=>({x:r()*W,y:r()*H,z:.3+r()*r()*2.4,p:r()*6.28,v:.25+r()*.6}))})()

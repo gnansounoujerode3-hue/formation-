@@ -1,7 +1,8 @@
 import cv2,numpy as np,glob,os
 ch=[]
-for p in sorted(glob.glob('work/face/*.jpg')):
-    n=int(os.path.basename(p)[:4]); q=f'work/alpha/{n:04d}.png'; a=cv2.imread(q,0); m=(a<200).astype('uint8')
+R=[(37,200),(404,579),(740,786),(836,942),(1017,1213)]      # same ranges as frames.py; run this before it
+for n in [n for x,y in R for n in range(x,y)]:
+    q=f'work/alpha/{n:04d}.png'; a=cv2.imread(q,0); m=(a<200).astype('uint8')
     k,l,st,_=cv2.connectedComponentsWithStats(m); h=np.zeros_like(m)
     for i in range(1,k):
         x,y,w,hh,A=st[i]

@@ -9,4 +9,4 @@ for(const f of L){ const S=only?10:mb(f)?4:1
   for(let s=0;s<S;s++){const out=`work/out/${String(f).padStart(4,'0')}${S>1?'_'+s:''}.png`; if(!only&&fs.existsSync(out))continue
     for(let tr=0;;tr++)try{fs.writeFileSync(out,await snap(o,f+s*.5/S));break}catch(e){console.log('retry',f,e.message.split('\n')[0]);if(tr>2)throw e;try{await o.b.close()}catch{};o=await open()}}
   if(++n%25==0)console.log(k,n+'/'+L.length,((Date.now()-t)/n|0)+'ms/f') }
-await o.b.close();o.sv.close();console.log('DONE',k)
+console.log('DONE',k); await Promise.race([o.b.close().catch(()=>{}),new Promise(r=>setTimeout(r,5000))]); process.exit(0)   // a crashed browser must not keep the process alive

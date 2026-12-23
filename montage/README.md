@@ -15,3 +15,5 @@ Les scripts attendent un dossier `/home/user/tools` contenant `raw.mp4`, les mod
 
 Contenu : `audio/` (voix isolée, musique, bruitages et mix final, en FLAC), `visuels/` (images IA), `scripts/`,
 `package.json` et `requirements.txt` (dépendances). Les modèles IA ne sont pas inclus : ils viennent de dépôts publics.
+
+Contrôle du son : `python controle_son.py ../audio` liste les mots où la musique passe trop près de la voix (nécessite `work/ref48.wav`, le son de la vidéo de référence en 48 kHz).

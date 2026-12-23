@@ -8,7 +8,7 @@ BOT=1-0.42*np.clip((yy-1330)/590,0,1)          # floor falls into darkness
 def grade(bgr,a):
     f=bgr.astype('float32')/255; a=a.astype('float32')/255
     # clean the matte: keep it solid inside, trim fringe
-    a=np.clip((a-0.08)/0.84,0,1)
+    a=np.clip((a-0.30)/0.66,0,1); a=a*a*(3-2*a)
     # detail: small + mid radius unsharp
     b1=cv2.GaussianBlur(f,(0,0),1.3); b2=cv2.GaussianBlur(f,(0,0),14)
     f=np.clip(f+0.55*(f-b1)+0.12*(f-b2),0,1)
@@ -18,7 +18,7 @@ def grade(bgr,a):
     # --- hoodie key (green/olive hue on the subject) -> deep midnight charcoal
     c=cv2.GaussianBlur(f,(0,0),3.0); C=cv2.split(c); tot=C[0]+C[1]+C[2]+0.02
     warm=(C[2]-C[1])/tot                      # skin is strongly red>green, the hoodie never is
-    t=np.clip((warm-0.035)/0.05,0,1); key=(1-t*t*(3-2*t))*a
+    t=np.clip((warm-0.035)/0.05,0,1); key=1-t*t*(3-2*t)      # not multiplied by the matte: that left a pale un-keyed line along the hoodie contour
     key=cv2.GaussianBlur(cv2.morphologyEx(key,cv2.MORPH_CLOSE,np.ones((9,9))),(0,0),2.0)
     # face/hair zone keeps its own tone: fade the key where pixels are nearly black already
     lum=(L@np.array([.0722,.7152,.2126],'float32'))[...,None]
@@ -29,11 +29,13 @@ def grade(bgr,a):
     bg=L.copy(); B,G,R=cv2.split(bg)
     viol=np.clip(R-G,0,1); R=R-viol*0.62*np.clip(B*6,0,1); 
     bg=cv2.merge([B*1.18,G*0.94,R])*0.72
+    bl=bg.max(2,keepdims=True); neon=np.clip((bg.min(2,keepdims=True)-0.16)/0.25,0,1)*np.clip(1-xx/150,0,1)[...,None]; neon=cv2.GaussianBlur(np.clip(cv2.dilate(neon,np.ones((41,41)))*1.4,0,1),(0,0),9)[...,None]
+    bg=bg/(1+1.1*np.clip(bl-0.22,0,1)); bg=bg*(1-neon)+neon*np.array([0.30,0.045,0.012],'float32')
     o=subj*A+bg*(1-A)
     # --- synthetic blue rim light on the left contour
     sh=cv2.warpAffine(a,np.float32([[1,0,20],[0,1,6]]),(W,H)); rim=np.clip(a-sh,0,1)
     rim=cv2.GaussianBlur(rim,(0,0),6)*cv2.erode(a,np.ones((7,7)))**2*np.clip(1-(yy-1150)/350,0,1)
-    o+=rim[...,None]*np.array([0.42,0.12,0.03],'float32')*0.42
+    o+=(rim*cv2.erode(key,np.ones((9,9)))*np.clip((yy-880)/160,0,1))[...,None]*np.array([0.42,0.12,0.03],'float32')*0.42
     o*= (VIG*BOT)[...,None]
     g=gam(o)
     g=g*0.80+0.20*(3*g*g-2*g*g*g)          # soft S curve

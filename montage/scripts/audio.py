@@ -22,9 +22,9 @@ for a,b in SEG:
     s=v0[int(a/FPS*SR):int(b/FPS*SR)].copy(); k=int(.010*SR); w=np.linspace(0,1,k)[:,None]; s[:k]*=w; s[-k:]*=w[::-1]; put(vo,s,pos/FPS); pos+=b-a
 vo=np.repeat(vo.mean(1,keepdims=True),2,1)
 sf.write('work/vo_cut.wav',vo,SR,subtype='FLOAT')
-ch=("highpass=f=78:p=2,equalizer=f=230:t=q:w=1.1:g=-2.2,equalizer=f=420:t=q:w=1.4:g=-1.5,equalizer=f=3300:t=q:w=0.9:g=2.6,"
-    "treble=g=2.2:f=7800:t=q:w=0.6,deesser=i=0.35:m=0.5:f=0.5,acompressor=threshold=-24dB:ratio=3.2:attack=6:release=110:makeup=5:knee=6,"
-    "aexciter=amount=0.6:drive=3:blend=0:freq=7000:ceil=15000,acompressor=threshold=-12dB:ratio=5:attack=1:release=60:makeup=1")
+ch=("highpass=f=78:p=2,equalizer=f=140:t=q:w=1.0:g=-1.8,equalizer=f=230:t=q:w=1.1:g=-2.2,equalizer=f=420:t=q:w=1.4:g=-1.5,equalizer=f=3300:t=q:w=0.9:g=2.6,"
+    "treble=g=0.6:f=7800:t=q:w=0.6,deesser=i=0.55:m=0.6:f=0.5,acompressor=threshold=-24dB:ratio=3.2:attack=6:release=110:makeup=5:knee=6,"
+    "aexciter=amount=0.3:drive=3:blend=0:freq=7000:ceil=15000,acompressor=threshold=-12dB:ratio=5:attack=1:release=60:makeup=1")
 subprocess.run(['./ffmpeg','-v','error','-y','-i','work/vo_cut.wav','-af',ch,'-ar','48000','-c:a','pcm_f32le','work/vo_fx.wav'],check=True)
 vo,_=sf.read('work/vo_fx.wav'); vo=vo[:N]; vo=np.pad(vo,((0,N-len(vo)),(0,0)))
 def ir(T,dc,lp=7000,pre=.012):
@@ -181,6 +181,17 @@ mid=filt(mus,'band',[900,4500],1); mus=mus-mid*.42*duck; mus*=10**(-6.0*duck/20)
 import pyloudnorm as pl
 M=pl.Meter(SR); LU=lambda x:M.integrated_loudness(x)
 vo*=10**((-16.0-LU(vo))/20); mus*=10**((-23.6-LU(mus))/20); fxs*=10**((-25.0-LU(fxs))/20)
-mix=vo+mus+fxs; fade=np.ones(N); q=int(.5*SR); fade[-q:]=np.linspace(1,0,q)**1.5; mix*=fade[:,None]
+# intelligibility guard: wherever the voice speaks, keep the 250-4500 Hz bed at least GAP dB under it
+GAP=11.; bp=lambda x:sosfiltfilt(butter(2,[250/(SR/2),4500/(SR/2)],'band',output='sos'),x,axis=0)
+sm=lambda x,T:np.convolve((x**2).mean(1),np.ones(int(T*SR))/int(T*SR),'same')**.5
+vb=sm(bp(vo),.16); mb=bp(mus); xb=bp(fxs); bed=np.sqrt(sm(mb,.06)**2+sm(xb,.06)**2)
+vdb=20*np.log10(vb+1e-6); need=np.clip(20*np.log10(bed+1e-6)-(vdb-GAP),0,14)*np.clip((vdb+46)/10,0,1)
+nd=need[::48].copy(); nd=np.array([nd[max(0,i-5):i+45].max() for i in range(len(nd))])       # 45 ms look-ahead
+y=0; g2=np.zeros(len(nd))
+for i,x in enumerate(nd): c=np.exp(-1/18) if x>y else np.exp(-1/170); y=c*y+(1-c)*x; g2[i]=y
+g2=(1-10**(-np.interp(np.arange(N)/48,np.arange(len(g2)),g2)/20))[:,None]
+mus-=mb*g2; fxs-=xb*g2
+print('guard mean/max dB',nd.mean().round(1),nd.max().round(1))
+mix=vo+mus+fxs; mix=mix-mix.mean(0); fade=np.ones(N); q=int(.5*SR); fade[-q:]=np.linspace(1,0,q)**1.5; mix*=fade[:,None]
 for n,x in(('mix_pre',mix),('stem_voice',vo),('stem_music',mus*fade[:,None]),('stem_sfx',fxs*fade[:,None])): sf.write(f'work/{n}.wav',x,SR,subtype='FLOAT')
 print('vo',LU(vo),'mus',LU(mus),'fx',LU(fxs),'mix',LU(mix),'peak',np.abs(mix).max())

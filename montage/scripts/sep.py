@@ -3,7 +3,8 @@ subprocess.run('./ffmpeg -v error -y -i raw.mp4 -vn -ar 44100 -ac 2 work/raw44.w
 x,sr=sf.read('work/raw44.wav',dtype='float32'); x=x.T
 N=7680;H=1024;F=3072;T=256;comp=1.021
 w=np.hanning(N+1)[:-1].astype('float32')
-s=o.InferenceSession('ext/mdx/models/mdxnet/UVR-MDX-NET-Voc_FT.onnx')
+so=o.SessionOptions(); so.enable_cpu_mem_arena=False; so.enable_mem_pattern=False
+s=o.InferenceSession('ext/mdx/models/mdxnet/UVR-MDX-NET-Voc_FT.onnx',so)
 chunk=H*(T-1); trim=N//2; gen=chunk-2*trim
 def stft(c):
     c=np.pad(c,((0,0),(N//2,N//2)),mode='reflect'); out=np.zeros((2,N//2+1,T),'complex64')
