@@ -1,7 +1,8 @@
-import cv2,numpy as np,glob,os
+import cv2,numpy as np,glob,os,sys
+k0,K0=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (0,1)
 ch=[]
 R=[(37,200),(404,579),(740,786),(836,942),(1017,1213)]      # same ranges as frames.py; run this before it
-for n in [n for x,y in R for n in range(x,y)]:
+for n in [n for x,y in R for n in range(x,y)][k0::K0]:
     q=f'work/alpha/{n:04d}.png'; a=cv2.imread(q,0); m=(a<200).astype('uint8')
     k,l,st,_=cv2.connectedComponentsWithStats(m); h=np.zeros_like(m)
     for i in range(1,k):
