@@ -139,7 +139,9 @@ duck=np.interp(np.arange(N)/48,np.arange(len(g)),g)[:,None]
 mid=filt(mus,'band',[900,4500],1); mus=mus-mid*.42*duck; mus*=10**(-6.0*duck/20); fxs*=10**(-2.2*duck/20)
 import pyloudnorm as pl
 M=pl.Meter(SR); LU=lambda x:M.integrated_loudness(x)
-vo*=10**((-16.0-LU(vo))/20); mus*=10**((-23.6-LU(mus))/20); fxs*=10**((-25.0-LU(fxs))/20)
+vo*=10**((-16.0-LU(vo))/20)
+sb=sosfiltfilt(butter(2,[4800/(SR/2),11000/(SR/2)],'band',output='sos'),vo,axis=0); ev=np.sqrt(np.convolve((sb**2).mean(1),np.ones(480)/480,'same')); sb_g=1-10**(-np.clip((20*np.log10(ev+1e-6)+29)*.62,0,6)/20)      # split-band de-esser
+vo-=sb*np.convolve(sb_g,np.ones(240)/240,'same')[:,None]; mus*=10**((-23.6-LU(mus))/20); fxs*=10**((-25.0-LU(fxs))/20)
 # intelligibility guard: wherever the voice speaks, keep the 250-4500 Hz bed at least GAP dB under it
 GAP=11.; bp=lambda x:sosfiltfilt(butter(2,[250/(SR/2),4500/(SR/2)],'band',output='sos'),x,axis=0)
 sm=lambda x,T:np.convolve((x**2).mean(1),np.ones(int(T*SR))/int(T*SR),'same')**.5

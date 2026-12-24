@@ -21,3 +21,15 @@ Contrôle du son : `python controle_son.py ../audio` liste les mots où la musiq
 Installation : `bash montage/installer.sh` recrée `/home/user/tools` (outils, modèles, logo et créations lus sur `main`).
 
 `logo/logo-fond-sombre.png` : version du logo avec texte blanc, pour fonds sombres. `visuels/`, `depth.py` et `broll.py` servaient à la première version et ne sont plus utilisés.
+
+## Vidéos 4 et 10
+
+Dossier `videos-4-et-10/` : un moteur commun (`commun/`) et un petit dossier par vidéo.
+
+- `video-X/video.js` : plans, textes à l'écran, icônes, écran final. C'est le fichier à modifier en priorité.
+- `video-X/son_cfg.py` : musique (tonalité, sections) et bruitages.
+- `video-X/clips.json` : extraits des créations utilisés. `plans.json` : passages gardés de la vidéo brute. `rendu.json` : durée et zones de flou de mouvement.
+- `video-X/audio/` : voix, musique, bruitages et mix en FLAC.
+- `commun/produits.html` : maquettes 3D (e-book, formation, template, fichiers).
+
+Préparation : `bash montage/installer.sh`, puis `bash montage/videos-4-et-10/preparer.sh 10` (ou `4`). Le script affiche les commandes suivantes.
