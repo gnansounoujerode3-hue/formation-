@@ -1,6 +1,6 @@
 // Deterministic composition: window.prep(f) loads assets, window.draw(f) paints time f (edit frames @30fps, may be fractional)
 const $=s=>document.querySelector(s),W=1080,H=1920
-const BLUE='#7f66ff',RED='#ff3158',SCR='#a68fff'      // SCR: brighter blue for the thin script strokes
+const BLUE='#8c74ff',RED='#ff3158',SCR='#a68fff'      // SCR: brighter blue for the thin script strokes
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lp=(a,b,t)=>a+(b-a)*t
 const P=(f,a,b)=>cl((f-a)/(b-a))
 const oC=t=>1-Math.pow(1-t,3),oQ=t=>1-Math.pow(1-t,5),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2
@@ -64,7 +64,7 @@ stack(267.5,340,540,1180,[['sm',68,0,0,[['ton ',e(11.10)],['budget ',e(11.18)],[
 singles(e(14.6),1110,[['Pourtant,',e(13.56)],['je vais',e(14.04)],['te montrer',e(14.24)]])
 stack(e(14.6),434,132,1085,[['sm',64,0,0,[['comment ',e(14.6)],['obtenir',e(14.95)]]],['m b',132,0,4,[['ce ',e(15.52)],['genre',e(15.68)]]],['s',184,SCR,-32,[['de ',e(15.86)],['résultat',e(16.02)]],20]])
 singles(e(18.54),1110,[['avec',e(16.89)],['des',e(17.06)],['outils',e(17.26)],['que tu',e(17.62)],['peux',e(17.9)],['utiliser',e(18.04)]])
-stack(e(18.54),507,540,1060,[['s',210,'#735fff',0,[['gratuitement',e(18.54)]]]],{center:1,glow:1})
+stack(e(18.54),507,540,1060,[['s',210,'#a88fff',0,[['gratuitement',e(18.54)]]]],{center:1,glow:1})
 stack(511,582,96,1270,[['sm',64,0,0,[['Tu ',e(19.74)],['pourras ',e(19.82)],['créer',e(20.06)]]],['m b',116,0,8,[['des ',e(20.3)],['personnages',e(20.44)]]],['s',176,SCR,-28,[['ultra ',e(20.94)],['réalistes',e(21.28)]],20]],{lit:1})
 stack(582.5,626,96,1330,[['m b',128,0,0,[['des ',e(22.02)],['publicités',e(22.1)]]],['s',162,SCR,-24,[['professionnelles',e(22.54)]],6]],{lit:1})
 stack(626.5,665,96,1330,[['sm',64,0,0,[['et ',e(23.5)],['des',e(23.62)]]],['m b',122,0,8,[['présentations',e(23.76)]]],['s',176,SCR,-28,[['de ',e(24.36)],['produits',e(24.48)]],20]],{lit:1})
@@ -203,6 +203,6 @@ window.draw=f=>{const s=shot(f);const show=(id,v)=>{$(id).style.display=v?'block
  X.setTransform(1,0,0,1,0,0)
  if(s.k=='face')drawFace(s,f);if(s.k=='b')X.drawImage(G(need(f)[0]),0,0,W,H);if(s.k=='wall')drawWall(s,f);if(s.k=='lap')drawLap(f,s);if(s.k=='shat')drawShat(f);if(s.k=='brand')drawBrand(f,s);if(s.k=='end')drawEnd(f,s)
  $('#scrim').style.background=s.k=='face'?'radial-gradient(760px 420px at 50% 62%,rgba(5,2,20,.50),rgba(5,2,20,.28) 45%,transparent 75%)':s.k=='b'?'linear-gradient(transparent 52%,rgba(3,1,16,.55) 72%,rgba(3,1,16,.82))':'none'
- for(const[d,a,b]of ICN)setIcon(d,f,a,b);const tg=$('#tg');const v=P(f,511,519)*(1-P(f,660,665));tg.style.opacity=v;tg.style.top=(f<582?1176:1236)+'px';tg.style.transform=`translateY(${(1-oC(P(f,511,521)))*30}px)`
+ for(const[d,a,b]of ICN)setIcon(d,f,a,b);const tg=$('#tg');const v=P(f,511,519)*(1-P(f,660,665));tg.style.opacity=v;tg.style.top='150px';tg.style.transform=`translateY(${(1-oC(P(f,511,521)))*30}px)`
  drawCaps(f);drawFx(f,s)}
 window.ready=(async()=>{for(const n of NAMES)await icon(n);for(const u of['700 40px M','800 40px M','900 40px M','600 40px M','40px S','400 40px I','500 40px I','600 40px I','700 40px I'])await document.fonts.load(u,'éàê?');await document.fonts.ready;buildCaps();buildLap();await buildShatter();await loadLogo();buildBrand();buildIcons();return TOTAL})()
