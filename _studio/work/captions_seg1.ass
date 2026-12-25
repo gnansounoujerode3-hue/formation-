@@ -1,0 +1,37 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Chunk,Montserrat ExtraBold,97,&H00FFFFFF,&H00FFFFFF,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,40,40,440,1
+Style: Keyword,Montserrat ExtraBold,97,&H00ED3A7C,&H00ED3A7C,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,40,40,440,1
+Style: Kicker,Montserrat Bold,42,&H00ED3A7C,&H00ED3A7C,&H99000000,&H64000000,-1,0,0,0,100,100,2,0,1,2,1,2,40,40,830,1
+Style: TitleW,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,40,40,715,1
+Style: TitleV,Montserrat Black,84,&H00ED3A7C,&H00ED3A7C,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,40,40,605,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.27,0:00:00.62,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Et si tu
+Dialogue: 0,0:00:00.62,0:00:01.60,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}pouvais simplement
+Dialogue: 0,0:00:01.60,0:00:02.46,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}enregistrer tes vidéos
+Dialogue: 0,0:00:02.46,0:00:03.59,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}face caméra, nous
+Dialogue: 0,0:00:03.59,0:00:04.02,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}les envoyer et
+Dialogue: 0,0:00:04.02,0:00:04.96,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}nous laisser nous
+Dialogue: 0,0:00:04.96,0:00:05.83,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}occuper de toute
+Dialogue: 0,0:00:05.83,0:00:07.26,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}la transformation
+Dialogue: 0,0:00:07.26,0:00:07.48,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}?
+Dialogue: 0,0:00:07.46,0:00:07.97,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Nous transformons
+Dialogue: 0,0:00:07.97,0:00:08.98,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}tes vidéos brutes
+Dialogue: 0,0:00:08.98,0:00:09.68,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}en contenu premium
+Dialogue: 0,0:00:09.68,0:00:10.59,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}avec des mises
+Dialogue: 0,0:00:10.59,0:00:12.10,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}en scènes cinématographiques,
+Dialogue: 0,0:00:12.10,0:00:13.35,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}des effets visuels
+Dialogue: 0,0:00:13.33,0:00:14.08,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}et des illustrations
+Dialogue: 0,0:00:14.08,0:00:15.16,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}professionnelles.
+Dialogue: 0,0:00:15.14,0:00:16.13,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Tu conserves ton
+Dialogue: 0,0:00:16.13,0:00:17.74,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}message, ta personnalité
+Dialogue: 0,0:00:17.74,0:00:18.46,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}et ton authenticité.
