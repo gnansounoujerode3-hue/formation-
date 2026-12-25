@@ -1,0 +1,30 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Chunk,Montserrat ExtraBold,97,&H00FFFFFF,&H00FFFFFF,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,40,40,440,1
+Style: Keyword,Montserrat ExtraBold,97,&H00ED3A7C,&H00ED3A7C,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,7,3,2,40,40,440,1
+Style: Kicker,Montserrat Bold,42,&H00ED3A7C,&H00ED3A7C,&H99000000,&H64000000,-1,0,0,0,100,100,2,0,1,2,1,2,40,40,830,1
+Style: TitleW,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,40,40,715,1
+Style: TitleV,Montserrat Black,84,&H00ED3A7C,&H00ED3A7C,&HD9000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,3,2,40,40,605,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.61,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}et ton authenticité.
+Dialogue: 0,0:00:00.59,0:00:01.09,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Nous nous occupons
+Dialogue: 0,0:00:01.09,0:00:02.01,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}simplement de donner
+Dialogue: 0,0:00:01.99,0:00:02.90,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}une dimension premium
+Dialogue: 0,0:00:02.90,0:00:03.77,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}à tes contenus.
+Dialogue: 0,0:00:03.75,0:00:04.04,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Alors, ne perds
+Dialogue: 0,0:00:04.04,0:00:04.79,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}plus ton temps
+Dialogue: 0,0:00:04.79,0:00:05.36,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}avec le montage.
+Dialogue: 0,0:00:05.36,0:00:07.19,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Envoie-nous tes vidéos
+Dialogue: 0,0:00:07.19,0:00:08.20,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}brutes et laisse
+Dialogue: 0,0:00:08.20,0:00:08.92,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}vidéo pro AI
+Dialogue: 0,0:00:08.92,0:00:09.85,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}leur donner une
+Dialogue: 0,0:00:09.83,0:00:11.18,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}toute nouvelle dimension.
