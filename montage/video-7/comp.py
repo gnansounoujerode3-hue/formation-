@@ -78,21 +78,24 @@ def frame(f):
         if im[3:60,3:60].min()>.86:return im
         im=bloom(im,.6,.4);return grain(im,f,.016)
     i=srcf(f);s=i/30;b,al=lire(i);im=grade(b,al)
-    vx=None
-    if 23.05<=s<25.55:vx=int(volet(s));r=brut(b);im=np.where(np.arange(W)[None,:,None]<vx,im,r)
-    if 28.9<=s<30.2:
-        g=[eio((s-t)/.42) for t in(29.0,29.35,29.7)];r=brut(b);im=r+(im-r)*(.2*g[0]+.3*g[1]+.5*g[2])
+    if 23.3<=s<25.35:# montée en premium avant le sceau d'or
+        g=[eio((s-t)/.42) for t in(23.5,23.9,24.3)];r=brut(b);im=r+(im-r)*(.2*g[0]+.3*g[1]+.5*g[2])
+    if 36.3<=s<38.13:# « dimension premium » : les couches se séparent en profondeur
+        e=eio((s-36.9)/.7);tx=38*e
+        Mf=np.float32([[1,0,tx],[0,1,-14*e]]);Mb=np.float32([[1,0,-tx*.5],[0,1,6*e]])
+        fgi=cv2.warpAffine(im,Mf,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+        bgi=cv2.warpAffine(cv2.GaussianBlur(im,(0,0),1.1+5.5*e),Mb,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)*.94
+        aw=cv2.warpAffine(al,Mf,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE);aw=cv2.GaussianBlur(np.clip(aw*1.15-.06,0,1),(0,0),2)[...,None]
+        im=fgi*aw+bgi*(1-aw)
     q=[k for k,x in enumerate(SH) if s>=x[0]][-1];t0,z0,z1,cx,cy=SH[q];d=(SH[q+1][0] if q+1<len(SH) else t0+1)-t0;u=min(1,(s-t0)/d)
     z=z0+(z1-z0)*u
     if q in PUNCH:z*=1+.07*np.exp(-(s-t0)*11)
-    if vx is not None:z=1.0
     M=np.float32([[z,0,cx*W*(1-z)],[0,z,cy*H*(1-z)]])
     im=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT);al=cv2.warpAffine(al,M,(W,H),borderMode=cv2.BORDER_REPLICATE)
-    im=silhouette(im,al,s)
     if os.path.exists(n+'_b.png'):
         o=cv2.imread(n+'_b.png',-1);h=np.clip(al*1.5-.2,0,1)[...,None];im=over(im,o,1-h)
     im=im+(im-cv2.GaussianBlur(im,(0,0),1.8))*.5
-    v=VIG if vx is None else np.where(np.arange(W)[None,:,None]<vx,VIG,1.);dn=1-.30*ss(yy,.5,.72)[...,None]*(1-.5*ss(yy,.86,1.)[...,None])
+    v=VIG;dn=1-.30*ss(yy,.5,.72)[...,None]*(1-.5*ss(yy,.86,1.)[...,None])
     im=np.clip(im,0,1)*v*dn;im=bloom(im,.66,.3)
     if os.path.exists(n+'_t.png'):
         o=cv2.imread(n+'_t.png',-1)

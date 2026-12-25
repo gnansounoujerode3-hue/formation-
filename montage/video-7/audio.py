@@ -64,7 +64,7 @@ def sect(t0,t1,seq,lvl,start=None):
                 if q+h*BT/4<t1:put(PL,pluck(nn,.6+.4*lvl),q+h*BT/4,(.05,.06,.075)[lvl]*(1 if k%4==0 else .65),[-.5,.5,-.2,.35][k%4])
         s+=4*BT;i+=1
 tS=T(37.24);tE=T(1362/30)
-sect(0,T(4.7),['Am9','Fmaj7'],0);sect(T(4.7),T(8.6),['Em9','Am9'],1);sect(T(8.6),T(10.32),['Fmaj7','C'],1);sect(T(10.32),T(12.4),['Am9','G'],1);sect(T(12.4),T(16.0),['Fmaj7','Em9'],1);sect(T(16.0),T(20.4),['C','G'],1);sect(T(20.4),A0-.1,['Em9'],0);sect(A0,T(28.26),['Am9','Fmaj7','C','G'],2);sect(T(28.26),T(30.3),['Dm9','Fmaj7'],2);sect(T(30.3),T(34.1),['G','Em9'],1);sect(T(34.1),tS,['Fmaj7','C'],2);sect(tS,T(38.63),['Am9'],0);sect(T(38.63),tE,['Am9','Fmaj7','C'],2)
+sect(0,T(6.52),['Am9','Fmaj7'],0);sect(T(6.52),T(10.32),['Em9','Am9'],1);sect(T(10.32),T(14.4),['Am9','G'],1);sect(T(14.4),T(19.46),['Fmaj7','C'],1);sect(T(19.46),T(20.5),['Em9'],0);sect(T(20.5),T(22.4),['Am9'],1);sect(T(22.4),T(26.04),['Am9','Fmaj7','C','G'],2);sect(T(26.04),T(28.26),['C','Fmaj7'],2);sect(T(28.26),T(30.3),['Dm9','Fmaj7'],2);sect(T(30.3),T(34.1),['G','Em9'],1);sect(T(34.1),tS,['Fmaj7','C'],2);sect(tS,T(38.63),['Am9'],0);sect(T(38.63),tE,['Am9','Fmaj7','C'],2)
 put(M,pad([57,60,64,71,76],D-tE,1600),tE,.75);put(M,bass(33,1.9),tE,.5)
 MU=M+PL+verb(PL,2.2)*.55+verb(M,2.0,3500)*.22;side=np.ones(N)
 MU=hp(MU,32)+DR+verb(DR,.8)*.10
@@ -97,29 +97,45 @@ def clunk():t=tt(.22);return np.sin(2*np.pi*150*t)*np.exp(-t*38)+.7*bp(r.normal(
 def P(x,s,g,w=0,pan=0):put(F,x,T(s),g,pan);put(FV,x,T(s),g*w,pan)
 def W(s,g=.2,d=.55,a=300,b=5000):put(F,whoosh(d,a,b),T(s)-d*.6,g)
 put(F,boom(1.4,46),0,.3)
-W(1.9,.12,.4);P(tick(2100),1.96,.13,.3);P(tick(2100),2.1,.13,.3);W(3.0,.1,.4)
-for k in range(4):P(pop(),3.52+k*.09,.13,0,[-.5,.5,-.4,.4][k])
-P(pop(),4.98,.1);W(5.8,.1,.4);P(pop(),6.54,.12);W(8.32,.12,.4);P(pop(),9.0,.11)
-W(10.32,.24,.55);P(boom(1.1,48),10.35,.3)
-for k in range(8):P(tick(1250 if k%2 else 1600,.06),10.5+k*.18,.15,.3)
-W(12.4,.24,.6)
-for k in range(12):P(tick(800+90*k,.05),12.55+k*.075,.08,.1,[-.4,.4][k%2])
-P(clunk(),13.98,.12,.3)
-W(15.85,.12,.4);W(18.04,.24,.55);P(boom(1.0,52),18.07,.26)
-for k in range(3):P(pop(),19.62+k*.13,.13,0,[-.5,.5,.3][k])
-P(ding(),20.37,.09,.4);W(20.5,.2,.6);P(clunk(),20.78,.1,.3);W(21.7,.1,.4);P(pop(),22.16,.1)
-put(F,riser(.5),A0-.5,.09);P(boom(1.3,48),23.08,.36);W(23.6,.24,.6);W(24.85,.22,.6);P(ding(),25.0,.07,.4)
-W(26.04,.24,.55);P(boom(1.0,54),26.07,.22);W(26.62,.2,.45);P(tick(1500),26.65,.1,.3);W(27.18,.2,.45);P(tick(1700),27.21,.1,.3)
-W(28.26,.2,.6,500,8000);put(F,glass(40,.9),T(28.3),.13)
-for k,q in enumerate((29.0,29.35,29.7)):
-    for j in range(6):P(tick(900+260*k+70*j,.05),q+.03+j*.05,.06,.1)
-P(ding(1174.7,1760),29.95,.07,.4)
-for q in(31.84,32.66,33.6):P(pop(),q,.1);P(tick(2000),q+.04,.06,.4)
-W(34.9,.12,.4);W(36.3,.26,.6);P(boom(1.2,50),36.33,.32);W(36.78,.2,.6);P(boom(1.0,44),37.24,.3)
-put(F,riser(.55),T(38.6)-.55,.09);W(38.63,.26,.6)
-for k in range(6):P(pop(),38.63+k*.055,.12,0,[0,-.5,.5,0,-.4,.4][k])
-W(40.86,.12,.4);W(42.26,.1,.4);P(pop(),42.8,.1)
-put(F,riser(.5),tE-.52,.07);P(boom(2.0),45.4,.5,.2);W(45.48,.18,.6);P(pop(),46.02,.16);P(ding(),46.06,.09,.5)
+# profil : carte qui entre, badge « ? », sortie
+W(1.2,.2,.5);P(tick(1800,.06),1.52,.09,.3);P(tick(1800,.06),1.66,.09,.3)
+P(pop(),6.92,.13,0,.3);P(ding(1568,2093),6.95,.05,.5)
+W(7.72,.12,.4);W(8.3,.08,.35)
+# tour : les boites s'empilent au rythme des mots
+W(10.32,.24,.55);P(clunk(),10.42,.16,.3)
+for q,g in ((10.64,.17),(11.66,.19),(12.36,.21),(13.1,.23)):P(clunk(),q,g,.3)
+P(clunk(),13.62,.26,.3);P(boom(1.1,48),13.64,.16)
+P(clunk(),14.0,.3,.3);P(boom(1.2,44),14.02,.22);P(tick(900,.05),14.12,.07,.3)
+# bascule vers le portail
+W(17.24,.12,.4);P(pop(),18.52,.1);W(19.3,.14,.45)
+# portail : aspiration, flash, sortie, pulse de l'anneau
+W(19.46,.24,.7,250,6000);put(F,riser(.85),T(19.68),.1)
+P(boom(1.0,55),20.42,.3);P(ding(1318.5,1975.5),20.45,.06,.4);W(20.5,.2,.5)
+P(ding(1568,2093),21.74,.06,.5);P(tick(2400,.05),21.76,.06,.4)
+# montee premium puis sceau d'or
+put(F,glass(50,1.6),T(23.45),.1);put(F,riser(.5),T(25.26)-.5,.08)
+P(boom(1.2,50),25.26,.34);P(clunk(),25.28,.1,.3);P(ding(2093,2637),25.3,.06,.5)
+# cinema : barres coulissantes et perforations
+W(26.04,.22,.5);P(clunk(),26.12,.11,.3)
+for q in(26.35,26.95,27.55):P(tick(2400,.04),q,.05,.2)
+# HUD : bips de suivi
+W(28.26,.18,.6,500,8000);put(F,glass(30,.8),T(28.3),.08)
+P(tick(2800,.05),28.38,.07,.3);P(tick(3200,.05),28.72,.06,.3);P(tick(2600,.05),29.16,.06,.3)
+# illustrations qui se dessinent
+W(29.44,.09,.3)
+for k in range(5):P(tick(1050+140*k,.04),29.46+k*.18,.075,.2)
+P(ding(1760,2217),30.24,.05,.4)
+# portrait encadre : cadre, signature, empreinte
+W(31.18,.1,.45);P(pop(),31.76,.07)
+put(F,glass(22,.7),T(33.52),.06);P(ding(1760,2349),33.54,.06,.5)
+# dimension : chatoiement de la separation des couches
+W(36.3,.16,.5);put(F,riser(.8),T(36.85),.07);put(F,glass(35,1.0),T(36.9),.09);P(boom(1.1,44),36.92,.18)
+# avions de papier
+W(38.63,.22,.6)
+for k in range(5):W(39.15+k*.62,.07,.35,700,2600)
+W(42.6,.1,.4);P(ding(1318.5,1760),44.8,.05,.4)
+# carte de fin
+put(F,riser(.5),tE-.52,.07);P(boom(2.0),45.4,.5,.2);W(45.4,.15,.45);W(45.48,.18,.6);P(pop(),46.02,.16);P(ding(),46.06,.09,.5)
 FX=F+verb(FV,1.9)
 # ---- MIXAGE ----
 env=lp(np.abs(V).max(1),7,1);duck=1/(1+np.clip(env/.05,0,3)*.42);duck=lp(duck,6,1)[:,None]
