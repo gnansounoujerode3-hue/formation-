@@ -1,0 +1,40 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/damion": "^5.3.1",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/kaushan-script": "^5.3.1",
+    "@fontsource/leckerli-one": "^5.3.1",
+    "@fontsource/lobster": "^5.3.1",
+    "@fontsource/montserrat": "^5.3.1",
+    "@fontsource/mr-dafoe": "^5.3.1",
+    "@fontsource/norican": "^5.3.1",
+    "@fontsource/oleo-script": "^5.3.1",
+    "@fontsource/playball": "^5.3.1",
+    "@fontsource/yellowtail": "^5.3.1",
+    "@fontsource/yesteryear": "^5.3.1",
+    "@phosphor-icons/core": "^2.1.1",
+    "@sparticuz/chromium": "^158.0.1",
+    "@tabatajahoda/clapia-whisper-small-p0": "^1.0.0",
+    "@tabatajahoda/clapia-whisper-small-p1": "^1.0.0",
+    "@tabatajahoda/clapia-whisper-small-p2": "^1.0.0",
+    "@tabatajahoda/clapia-whisper-small-p3": "^1.0.0",
+    "@tensorflow/tfjs": "^4.22.0",
+    "@tensorflow/tfjs-backend-wasm": "^4.22.0",
+    "ffprobe-static": "^3.1.0",
+    "gsap": "^3.15.1",
+    "lucide-static": "^1.95.0",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.188.0"
+  }
+}
