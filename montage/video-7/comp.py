@@ -34,11 +34,13 @@ def grade(im,al):# homme : peau riche, vêtement neutre dense ; décor : ambre p
     l=(fg*lw).sum(2,keepdims=True);sk=ss(fg[...,2:]-fg[...,:1],.05,.22)
     fg=l+(fg-l)*(.72+.48*sk);fg=fg*(np.array([.95,1.0,1.03],np.float32)*sk+np.array([1.02,1.0,.985],np.float32)*(1-sk))
     hs=cv2.cvtColor(np.clip(im,0,1),cv2.COLOR_BGR2HSV);gr=(ss(hs[...,0],55,72)*(1-ss(hs[...,0],150,170))*ss(hs[...,1],.3,.5))[...,None]
-    bg=np.power(np.clip(im*1.03,0,1),1.14);l=(bg*lw).sum(2,keepdims=True);bg=l+(bg-l)*1.22;bg=bg*np.array([.9,.97,1.07],np.float32)*.99
+    bg=np.power(np.clip(im*1.03,0,1),1.18);l=(bg*lw).sum(2,keepdims=True);bg=l+(bg-l)*1.22;bg=bg*np.array([1.10,.95,1.05],np.float32)*.99
     m=np.clip(a,0,1)
     return np.clip(fg*m+bg*(1-m),0,1)
 def brut(im):# rendu « sorti du téléphone » : plat et terne
     l=im.mean(2,keepdims=True);return np.clip((l+(im-l)*.62)*.78+.10,0,1)*np.array([1.05,1.0,.94],np.float32)
+def ov4(o):
+    return o if o.shape[2]==4 else np.dstack([o,np.full(o.shape[:2]+(1,),255,np.uint8)])
 def over(im,ov,m=1.):
     o=ov.astype(np.float32)/255;a=o[...,3:]*m;return im*(1-a)+o[...,:3]*a
 raw={}
@@ -93,12 +95,12 @@ def frame(f):
     M=np.float32([[z,0,cx*W*(1-z)],[0,z,cy*H*(1-z)]])
     im=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT);al=cv2.warpAffine(al,M,(W,H),borderMode=cv2.BORDER_REPLICATE)
     if os.path.exists(n+'_b.png'):
-        o=cv2.imread(n+'_b.png',-1);h=np.clip(al*1.5-.2,0,1)[...,None];im=over(im,o,1-h)
+        o=ov4(cv2.imread(n+'_b.png',-1));h=np.clip(al*1.5-.2,0,1)[...,None];im=over(im,o,1-h)
     im=im+(im-cv2.GaussianBlur(im,(0,0),1.8))*.5
     v=VIG;dn=1-.30*ss(yy,.5,.72)[...,None]*(1-.5*ss(yy,.86,1.)[...,None])
     im=np.clip(im,0,1)*v*dn;im=bloom(im,.66,.3)
     if os.path.exists(n+'_t.png'):
-        o=cv2.imread(n+'_t.png',-1)
+        o=ov4(cv2.imread(n+'_t.png',-1))
         if o[...,3].any():im=over(im,o)
     return grain(im,f,.02)
 if __name__=='__main__':

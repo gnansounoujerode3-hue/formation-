@@ -1,8 +1,8 @@
 # Vidéo (7) : le parcours premium
 
-Montage entièrement repensé pour cette vidéo (sans lien avec l'identité
-Video Pro AI) : noir chaud et or champagne, polices Inter Tight et
-Cormorant Garamond italique. Le montage suit le discours en actes :
+Montage entièrement repensé pour cette vidéo, aux couleurs de Video Pro AI :
+violet du logo (#7b00ff, #5a00e0, #33008f), Archivo élargi, et le vrai logo
+animé pièce par pièce. Le montage suit le discours en actes :
 
 1. **Le doute** — une carte de profil type réseau social (« Toi ») qui se
    demande si les vidéos reflètent vraiment le niveau de professionnalisme,
@@ -20,8 +20,11 @@ Cormorant Garamond italique. Le montage suit le discours en actes :
    message, ta personnalité… », avec « ton authenticité » et une empreinte.
 7. **La dimension** — au mot « dimension premium », les couches se séparent
    en profondeur (premier plan décalé, fond flouté) avec des anneaux dorés.
+7 bis. **Le logo** — sur « laisse Vidéo Pro AI… », flash blanc et le vrai
+   logo s'assemble pièce par pièce au rythme des mots, avec une explosion de
+   pixels violets : la signature de la formation.
 8. **L'envoi** — des avions de papier dorés traversent l'écran pendant
-   « Envoie-nous tes vidéos brutes », puis carte de fin noire et or :
+   « Envoie-nous tes vidéos brutes », puis carte de fin violette :
    portrait dans un anneau, « une toute nouvelle dimension »,
    bouton « On s'occupe du reste ».
 
@@ -30,7 +33,7 @@ nouveaux moments (chocs des boîtes, aspiration du portail, tampon du sceau,
 bips HUD, traits qui se dessinent, avions de papier). Mix à -14 LUFS.
 
 Refaire la vidéo, à partir des outils communs de `montage/` :
-1. `npm i --ignore-scripts @fontsource-variable/inter-tight @fontsource/cormorant-garamond`, puis copier ce dossier par-dessus les outils.
+1. `npm i --ignore-scripts @fontsource-variable/archivo @fontsource-variable/inter-tight @fontsource/cormorant-garamond`, puis copier ce dossier par-dessus les outils.
 2. Extraire la brute dans `work/raw.mp4`, débruiter la voix avec `voix.py` (DeepFilterNet3).
 3. Détourer : `node rvm/run.cjs 36-238 244-471 472-690 684-908 928-1022 1050-1144 1152-1386`.
 4. `python clips.py d br dim fin` (vidéos des cartes), `python audio.py` (voix, musique et effets originaux).
