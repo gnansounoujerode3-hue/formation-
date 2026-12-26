@@ -1,0 +1,8 @@
+{
+  "fps": 30,
+  "segments": [[18, 187], [232, 418], [418, 626], [652, 849], [880, 1091], [1107, 1342]],
+  "main_frames": 1206,
+  "end_frames": 90,
+  "total_frames": 1296,
+  "samples_per_frame": 1600
+}
