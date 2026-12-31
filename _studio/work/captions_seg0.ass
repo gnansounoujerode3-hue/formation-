@@ -18,19 +18,10 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 2,0:00:00.30,0:00:01.80,Kicker,0,0,0,0,,{\fad(180,220)}VIDÉO PRO AI PRÉSENTE
 Dialogue: 2,0:00:00.38,0:00:01.80,TitleW,0,0,0,0,,{\fad(160,220)\fscx110\fscy110\t(0,180,\fscx100\fscy100)}Vos vidéos brutes
 Dialogue: 2,0:00:00.46,0:00:01.80,TitleV,0,0,0,0,,{\fad(160,220)\fscx110\fscy110\t(0,180,\fscx100\fscy100)}deviennent premium
-Dialogue: 0,0:00:01.15,0:00:02.10,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Tu crées régulièrement
-Dialogue: 0,0:00:02.10,0:00:02.72,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}du contenu pour
-Dialogue: 0,0:00:02.70,0:00:03.49,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}tes réseaux sociaux,
-Dialogue: 0,0:00:03.49,0:00:04.38,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}mais est-ce que
-Dialogue: 0,0:00:04.38,0:00:05.05,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}tes vidéos reflètent
-Dialogue: 0,0:00:05.05,0:00:06.11,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}vraiment ton niveau
-Dialogue: 0,0:00:06.11,0:00:07.08,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}de professionnalisme
-Dialogue: 0,0:00:07.08,0:00:07.30,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}?
-Dialogue: 0,0:00:07.28,0:00:07.50,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Tu passes du
-Dialogue: 0,0:00:07.48,0:00:08.49,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}temps à enregistrer
-Dialogue: 0,0:00:08.49,0:00:09.22,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}tes vidéos, mais
-Dialogue: 0,0:00:09.22,0:00:10.46,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}le montage, les
-Dialogue: 0,0:00:10.46,0:00:10.97,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}effets et les
-Dialogue: 0,0:00:10.97,0:00:11.88,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}illustrations te
-Dialogue: 0,0:00:11.88,0:00:12.52,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}prennent encore plus
-Dialogue: 0,0:00:12.52,0:00:13.04,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}de temps.
+Dialogue: 0,0:00:00.73,0:00:01.47,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}Tu veux vendre
+Dialogue: 0,0:00:01.47,0:00:02.33,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}des formations à
+Dialogue: 0,0:00:02.33,0:00:02.93,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}des milliers de
+Dialogue: 0,0:00:02.93,0:00:04.38,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}personnes, mais tes
+Dialogue: 0,0:00:04.38,0:00:05.28,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}vidéos ressemblent
+Dialogue: 0,0:00:05.28,0:00:06.05,Chunk,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}encore à des
+Dialogue: 0,0:00:06.05,0:00:06.76,Keyword,0,0,0,0,,{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}vidéos amateurs.

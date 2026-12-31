@@ -13,9 +13,25 @@ de formation premium, dans le style des références du marché
 | libass (intégré à FFmpeg) | Rendu des sous-titres animés ASS | MIT |
 | Python 3 + Pillow + NumPy | VAD audio, carte de fin, couverture, pad d'ambiance | libres |
 | Montserrat (ExtraBold/Black/Bold…) + Caveat | Typographies des sous-titres et des visuels | SIL OFL (gratuites) |
+| Vosk + modèle `vosk-model-small-fr-0.22` | Transcription de secours (passages sans sous-titres) | Apache 2.0 |
 | Votre logo `LOGO (2).png` | Filigrane + carte de fin (variante blanche générée) | — |
 
 Aucun abonnement, aucun watermark d'outil, aucun coût.
+
+### Transcription de secours (Vosk)
+
+Si la vidéo brute a un trou dans sa piste de sous-titres (parole non légendée),
+on transcrit l'audio avec Vosk puis on injecte le résultat au pipeline :
+
+```bash
+.venv/bin/pip install vosk
+# modèle français (miroir GitHub kercre123/vosk-models, gratuit)
+unzip -d _studio/models vosk-model-small-fr-0.22.zip
+.venv/bin/python _studio/transcribe.py audio.wav fr > gap.srt
+.venv/bin/python _studio/render_pro.py "video.mp4" --stem video-X --extra-srt gap.srt
+```
+
+Le script `transcribe.py` produit un SRT horodaté à partir du WAV 16 kHz mono.
 
 ## Traitement appliqué (master vertical)
 
@@ -46,11 +62,19 @@ Aucun abonnement, aucun watermark d'outil, aucun coût.
 
 ## Livrables (`_studio/output/`)
 
-- `video-pro-ai_pro_vertical_1080x1920.mp4` — **master vertical** (TikTok/Reels/Shorts) — 29 Mo
-- `video-pro-ai_pro_16x9_1920x1080.mp4` — version **plateformes de formation**
-  (vidéo centrée sur fond flouté) — 18 Mo
-- `video-pro-ai_couverture_1080x1920.jpg` — couverture (« Des vidéos brutes au niveau premium »)
-- `video-pro-ai_sous-titres.srt` — sous-titres propres retimés après montage
+Dernier rendu : **`Vidéo sans titre (11).mp4`** (stem `video-11`).
+
+- `video-11_pro_vertical_1080x1920.mp4` — **master vertical** (TikTok/Reels/Shorts) — 46,4 s
+- `video-11_pro_16x9_1920x1080.mp4` — version **plateformes de formation**
+  (vidéo centrée sur fond flouté)
+- `video-11_couverture_1080x1920.jpg` — couverture (« Vendre des formations premium »)
+- `video-11_sous-titres.srt` — sous-titres propres retimés après montage
+
+Le passage **8,04–16,21 s** de la source n'avait **aucun sous-titre** (parole présente
+mais non légendée) : il a été transcrit avec Vosk
+(`_studio/assets/gap_video11.srt`) puis fusionné via `--extra-srt`.
+
+Rendu précédent (vidéo 7) : `video-pro-ai_*` (master 42,8 s).
 
 ## Réutiliser sur vos autres vidéos (CREATION 1–8, Vidéo sans titre 4/6/9/10…)
 
@@ -63,8 +87,23 @@ python3 -m venv .venv
 .venv/bin/python _studio/render_pro.py "Vidéo sans titre (4).mp4" --stem video-4
 ```
 
-Adaptations possibles dans `render_pro.py` :
-- image de couverture : l'instant figé est à 18,6 s (`make_cover`) — ajustez selon la vidéo ;
+Adaptations possibles via les options de `render_pro.py` (aucune modification du code requise) :
+
+```bash
+.venv/bin/python _studio/render_pro.py "Vidéo sans titre (11).mp4" \
+    --stem video-11 \
+    --extra-srt _studio/assets/gap_video11.srt \
+    --title-w "Vos vidéos brutes" --title-v "deviennent premium" \
+    --cover-at 25 --cover-l1 "VENDRE DES" --cover-l2 "FORMATIONS" \
+    --cover-l3 "PREMIUM" --cover-sub "Tes vidéos doivent refléter ton expertise."
+```
+
+- `--extra-srt` : fusionne un SRT externe (passage transcrit) aux sous-titres extraits ;
+- `--title-w` / `--title-v` : titre d'introduction (blanc / violet) ;
+- `--cover-at`, `--cover-l1..l3`, `--cover-sub` : instant figé et textes de la couverture ;
+- `--no-16x9` : n produire que le master vertical.
+
+Réglages internes (`render_pro.py`) :
 - durée de la carte de fin : `CARD_DUR = 2.2` ;
 - seuil de détection des silences (VAD) : `thr_db=-36` et pause minimale `> 0.80 s` ;
 - couleurs des mots-clés : styles ASS `Keyword` (`#7C3AED`).
