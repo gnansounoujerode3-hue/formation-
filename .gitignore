@@ -1,4 +1,6 @@
 .venv/
 _studio/bin/
+_studio/models/
+_studio/analysis/
 __pycache__/
 *.pyc

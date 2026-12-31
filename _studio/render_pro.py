@@ -115,14 +115,9 @@ def truth_runs(sp):
             i += 1
     return runs
 
-def extract_srt(src, dst):
-    r = subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y",
-                        "-i", str(src), "-map", "0:s:0", "-c:s", "srt", str(dst)],
-                       capture_output=True, text=True)
-    if r.returncode != 0 or not dst.exists():
-        raise SystemExit("Aucune piste de sous-titres intégrée : impossible de synchroniser les captions.")
+def parse_srt_text(text):
     cues = []
-    for block in re.split(r"\n\s*\n", dst.read_text(encoding="utf-8", errors="ignore")):
+    for block in re.split(r"\n\s*\n", text):
         m = re.search(r"(\d+):(\d+):([\d.,]+)\s*-->\s*(\d+):(\d+):([\d.,]+)\n(.+)", block, re.S)
         if not m:
             continue
@@ -132,6 +127,18 @@ def extract_srt(src, dst):
         if txt:
             cues.append((t0, t1, txt))
     return cues
+
+def extract_srt(src, dst):
+    r = subprocess.run([FF, "-hide_banner", "-loglevel", "error", "-y",
+                        "-i", str(src), "-map", "0:s:0", "-c:s", "srt", str(dst)],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not dst.exists():
+        raise SystemExit("Aucune piste de sous-titres intégrée : impossible de synchroniser les captions.")
+    return parse_srt_text(dst.read_text(encoding="utf-8", errors="ignore"))
+
+def load_srt_file(path):
+    """Charge un fichier SRT externe (ex. transcription du passage manquant)."""
+    return parse_srt_text(Path(path).read_text(encoding="utf-8", errors="ignore"))
 
 # ---------- visuels Pillow ----------
 def white_logo_variant(src):
@@ -186,10 +193,11 @@ def make_pad_wav(dst, dur=2.4, sr=48000):
     w = wave.open(str(dst), "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)
     w.writeframes((stereo * 32767).astype(np.int16).tobytes()); w.close()
 
-def make_cover(src, out):
+def make_cover(src, out, at=18.6, l1="DES VIDÉOS BRUTES", l2="AU NIVEAU", l3="PREMIUM",
+               sub="Vos vidéos brutes méritent une dimension premium."):
     W, H = 1080, 1920
     frame = WORK / "cover_base.jpg"
-    run([FF, "-hide_banner", "-loglevel", "error", "-y", "-ss", "18.6", "-i", str(src),
+    run([FF, "-hide_banner", "-loglevel", "error", "-y", "-ss", str(at), "-i", str(src),
          "-frames:v", "1", "-vf",
          "hqdn3d=1.6:1.3:3:3,eq=contrast=1.05:brightness=0.01:saturation=1.12,unsharp=5:5:0.65:3:3:0",
          str(frame)])
@@ -211,11 +219,11 @@ def make_cover(src, out):
         while d.textlength(text, font=f) > max_w and size > 18:
             size -= 2; f = font(name, size)
         return f
-    d.text((54, 1330), "DES VIDÉOS BRUTES", font=fit("DES VIDÉOS BRUTES", "Montserrat-Black.ttf", 96, W - 108), fill=(255,255,255,255))
-    d.text((54, 1445), "AU NIVEAU", font=font("Montserrat-Black.ttf", 96), fill=(255,255,255,255))
-    d.text((54, 1560), "PREMIUM", font=font("Montserrat-Black.ttf", 118), fill=(167,139,250,255))
-    d.text((56, 1725), "Vos vidéos brutes méritent une dimension premium.",
-           font=fit("Vos vidéos brutes méritent une dimension premium.", "Montserrat-SemiBold.ttf", 38, W - 112),
+    d.text((54, 1330), l1, font=fit(l1, "Montserrat-Black.ttf", 96, W - 108), fill=(255,255,255,255))
+    d.text((54, 1445), l2, font=fit(l2, "Montserrat-Black.ttf", 96, W - 108), fill=(255,255,255,255))
+    d.text((54, 1560), l3, font=fit(l3, "Montserrat-Black.ttf", 118, W - 108), fill=(167,139,250,255))
+    d.text((56, 1725), sub,
+           font=fit(sub, "Montserrat-SemiBold.ttf", 38, W - 112),
            fill=(226, 219, 245, 255))
     img.convert("RGB").save(out, quality=92)
 
@@ -239,7 +247,7 @@ Style: TitleV,Montserrat Black,84,&H00ED3A7C,&H00ED3A7C,&HD9000000,&H64000000,-1
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
-def build_events(words, map_time):
+def build_events(words, map_time, title_w="Vos vidéos brutes", title_v="deviennent premium"):
     chunks, cur = [], []
     for w in words:
         cur.append(w)
@@ -248,12 +256,12 @@ def build_events(words, map_time):
             chunks.append(cur); cur = []
     if cur:
         chunks.append(cur)
-    brand = ("premium", "vidéo pro", "brutes", "professionnel")
+    brand = ("premium", "vidéo pro", "brutes", "professionnel", "formations", "expertise")
     pop = r"{\fad(0,70)\fscx116\fscy116\t(0,130,\fscx100\fscy100)}"
     events = [
         (0.30, 1.80, "Kicker", r"{\fad(180,220)}VIDÉO PRO AI PRÉSENTE"),
-        (0.38, 1.80, "TitleW", r"{\fad(160,220)\fscx110\fscy110\t(0,180,\fscx100\fscy100)}Vos vidéos brutes"),
-        (0.46, 1.80, "TitleV", r"{\fad(160,220)\fscx110\fscy110\t(0,180,\fscx100\fscy100)}deviennent premium"),
+        (0.38, 1.80, "TitleW", r"{\fad(160,220)\fscx110\fscy110\t(0,180,\fscx100\fscy100)}" + title_w),
+        (0.46, 1.80, "TitleV", r"{\fad(160,220)\fscx110\fscy110\t(0,180,\fscx100\fscy100)}" + title_v),
     ]
     prev_end = 0.0
     for ch in chunks:
@@ -338,6 +346,15 @@ def main():
     ap.add_argument("--stem", default="video-pro-ai")
     ap.add_argument("--make-16x9", action="store_true", default=True)
     ap.add_argument("--no-16x9", dest="make_16x9", action="store_false")
+    ap.add_argument("--extra-srt", default=None,
+                    help="SRT externe à fusionner (ex. transcription d'un passage sans sous-titres)")
+    ap.add_argument("--title-w", default="Vos vidéos brutes")
+    ap.add_argument("--title-v", default="deviennent premium")
+    ap.add_argument("--cover-at", type=float, default=18.6)
+    ap.add_argument("--cover-l1", default="DES VIDÉOS BRUTES")
+    ap.add_argument("--cover-l2", default="AU NIVEAU")
+    ap.add_argument("--cover-l3", default="PREMIUM")
+    ap.add_argument("--cover-sub", default="Vos vidéos brutes méritent une dimension premium.")
     args = ap.parse_args()
 
     src = (ROOT / args.video) if not Path(args.video).is_absolute() else Path(args.video)
@@ -381,6 +398,10 @@ def main():
 
     # 2) Mots synchronisés VAD + événements ASS globaux
     cues = extract_srt(src, WORK / "source.srt")
+    if args.extra_srt:
+        extra = load_srt_file(args.extra_srt)
+        print(f"Cues externes fusionnés : {len(extra)}", flush=True)
+        cues = sorted(cues + extra, key=lambda c: c[0])
     words = []
     for (t0, t1, txt) in cues:
         lo = int(max(0, (t0 - 0.25) * 100)); hi = int(min(len(sp), (t1 + 0.25) * 100))
@@ -394,7 +415,7 @@ def main():
         edges = a + np.concatenate([[0], np.cumsum(weights / weights.sum() * (b - a))])
         for i, w in enumerate(ws):
             words.append((w, float(edges[i]), float(edges[i+1])))
-    events, n_chunks = build_events(words, map_time)
+    events, n_chunks = build_events(words, map_time, args.title_w, args.title_v)
     print(f"Chunks de sous-titres animés : {n_chunks}", flush=True)
 
     # SRT propre retimé
@@ -487,7 +508,8 @@ def main():
 
     # 8) Couverture
     cover = OUT / f"{args.stem}_couverture_1080x1920.jpg"
-    make_cover(src, cover)
+    make_cover(src, cover, at=args.cover_at, l1=args.cover_l1, l2=args.cover_l2,
+               l3=args.cover_l3, sub=args.cover_sub)
     print(f"Couverture : {cover}", flush=True)
     print("TERMINÉ — livrables dans _studio/output/", flush=True)
 

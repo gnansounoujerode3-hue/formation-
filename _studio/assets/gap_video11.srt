@@ -1,0 +1,15 @@
+1
+00:00:08,460 --> 00:00:10,710
+Certains formateurs vendent des milliers de formations
+
+2
+00:00:11,220 --> 00:00:12,720
+mais ils savent aussi parfaitement
+
+3
+00:00:12,720 --> 00:00:14,250
+mettre leur expertise en valeur
+
+4
+00:00:14,370 --> 00:00:15,360
+à travers leur contenu

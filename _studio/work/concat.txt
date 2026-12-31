@@ -1,0 +1,4 @@
+file '/home/user/formation-/_studio/work/seg0.mp4'
+file '/home/user/formation-/_studio/work/seg1.mp4'
+file '/home/user/formation-/_studio/work/seg2.mp4'
+file '/home/user/formation-/_studio/work/card.mp4'
